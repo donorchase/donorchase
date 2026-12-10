@@ -955,3 +955,6 @@ box-shadow: 0 4px 16px rgba(0,0,0,.07);
 .intro-block { padding: 48px 0; }
 .intro-block h2 { max-width: 760px; margin-left: auto; margin-right: auto; }
 .intro-block .lede { margin-bottom: 4px; }
+
+.hero-demo { margin-top: 16px; font-size: .95rem; color: var(--c-on-dark); }
+.hero-demo a { color: #fff; font-weight: 600; }
