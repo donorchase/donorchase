@@ -52,6 +52,12 @@ LOGIN_URL = "https://app.donorchase.com/login"
 # Set to "" once all images are committed.
 IMAGE_FALLBACK_URL = "https://donorchase.com"
 
+# DonorChase's listing on the Xero App Store. In page files, write {{XERO_APP_STORE_URL}}.
+XERO_APP_STORE_URL = "https://apps.xero.com/uk/app/donorchase"
+
+# Image used when a page is shared on LinkedIn, WhatsApp, email etc.
+SHARE_IMAGE = "/images/donorchase-xero-app-store.jpg"
+
 # DonorBoost, our Gift Aid claims software (linked from the menu, footer and several pages).
 # In page files, write {{DONORBOOST_URL}} and it is replaced with this address.
 DONORBOOST_URL = "https://donorboost.co.uk/"
@@ -219,7 +225,12 @@ def page_shell(meta, body, url_path):
 <meta property="og:description" content="{desc}" />
 <meta property="og:url" content="{canonical}" />
 <meta property="og:type" content="website" />
+<meta property="og:image" content="{SITE_URL.rstrip('/')}{SHARE_IMAGE}" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" />
 <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
@@ -281,7 +292,7 @@ def make_relative(doc, url_path, missing_images, absolute=False):
         rel = p.lstrip("/")
         return (prefix + rel if rel else prefix) + rest
 
-    doc = re.sub(r'((?:href|src|action)=")([^"]*)(")', lambda m: m.group(1) + fix(m.group(2)) + m.group(3), doc)
+    doc = re.sub(r'((?:href|src|action|poster)=")([^"]*)(")', lambda m: m.group(1) + fix(m.group(2)) + m.group(3), doc)
     doc = re.sub(r"(url\(')([^']*)('\))", lambda m: m.group(1) + fix(m.group(2)) + m.group(3), doc)
     return doc
 
@@ -294,7 +305,7 @@ def build():
     urls = []
     for src in sorted(SRC_PAGES.rglob("*.html")):
         meta, body = parse_page(src.read_text(encoding="utf-8"))
-        body = body.replace("{{ENQUIRY_URL}}", ENQUIRY_URL).replace("{{DONORBOOST_URL}}", DONORBOOST_URL)
+        body = body.replace("{{ENQUIRY_URL}}", ENQUIRY_URL).replace("{{DONORBOOST_URL}}", DONORBOOST_URL).replace("{{XERO_APP_STORE_URL}}", XERO_APP_STORE_URL)
         url_path = url_for(src)
         doc = page_shell(meta, body, url_path)
         doc = make_relative(doc, url_path, missing)
