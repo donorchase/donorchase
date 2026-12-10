@@ -903,3 +903,35 @@ a.appstore-card img { display: block; width: 100%; height: auto; border-radius: 
 /* Main button on the dark green heroes: white so it stands out */
 .hero .btn-primary, .page-hero .btn-primary { background: #fff; color: var(--c-dark); }
 .hero .btn-primary:hover, .page-hero .btn-primary:hover { background: var(--c-tint); color: var(--c-dark); }
+
+/* ---------- Xero App Store reviews ---------- */
+.stars { color: #e0a419; letter-spacing: 2px; }
+.hero-rating { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--c-on-dark); text-decoration: none; font-size: .95rem; }
+.hero-rating .stars { font-size: 1.05rem; }
+.hero-rating strong { color: #fff; }
+.hero-rating:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 860px) { .hero-rating { justify-content: center; } }
+.reviews-block { padding-top: 48px; }
+.reviews-score { text-align: center; color: var(--c-text-soft); margin-bottom: 6px !important; }
+.reviews-score .stars { font-size: 1.15rem; margin-right: 4px; }
+.reviews-score strong { color: var(--c-dark); }
+.reviews { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; margin-top: 26px; }
+.review {
+flex: 1 1 300px;
+max-width: 360px;
+display: flex;
+flex-direction: column;
+background: #fff;
+border: 1px solid var(--c-border);
+border-radius: 12px;
+padding: 22px 24px;
+box-shadow: 0 2px 10px rgba(0,0,0,.05);
+margin: 0;
+}
+.review .stars { font-size: .95rem; }
+.review h3, section.block .review h3 { font-size: 1.05rem; margin: 8px 0 8px; color: var(--c-dark); }
+.review blockquote { margin: 0 0 14px; }
+.review blockquote p { margin: 0; color: var(--c-text); font-size: .97rem; }
+.review figcaption { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--c-border); font-weight: 600; color: var(--c-dark); font-size: .92rem; }
+.review figcaption span { display: block; font-weight: 400; color: var(--c-text-soft); font-size: .84rem; }
+@media (max-width: 860px) { .hero-rating { display: block; text-align: center; } }
