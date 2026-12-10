@@ -935,3 +935,8 @@ margin: 0;
 .review figcaption { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--c-border); font-weight: 600; color: var(--c-dark); font-size: .92rem; }
 .review figcaption span { display: block; font-weight: 400; color: var(--c-text-soft); font-size: .84rem; }
 @media (max-width: 860px) { .hero-rating { display: block; text-align: center; } }
+.hero-media { justify-self: end; width: 100%; max-width: 500px; }
+.hero-media .hero-image { max-width: none; justify-self: auto; }
+.hero-also { margin-top: 14px; text-align: center; font-size: .98rem; color: var(--c-on-dark); }
+.hero-also a { color: #fff; font-weight: 600; }
+@media (max-width: 860px) { .hero-media { justify-self: center; max-width: 360px; } }
