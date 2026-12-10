@@ -42,6 +42,24 @@ The contact form also asks "What are you interested in?" (DonorChase / DonorBoos
 so enquiries show which product they're about. To change the DonorBoost address, edit
 `DONORBOOST_URL` at the top of `build.py`.
 
+## Look and feel
+
+Colours and font match the DonorChase app (app.donorchase.com): deep green `#1d5c40` / `#154532`,
+warm off-white `#f6f4ef`, brick red `#b4371f` for overdue/escalated, and the Source Sans 3 font
+(loaded from Google Fonts). They're all set as variables at the top of `src/static/css/site.css`.
+DonorBoost panels use DonorBoost's own green (`#2f7d64`).
+
+## Promo video and Xero App Store
+
+- The 75-second promo video is `src/static/media/donorchase-xero-promo.mp4` (the Shared drive copy,
+  remuxed so it starts playing before it has fully downloaded). It only downloads when someone presses play.
+- It appears on the homepage (`#video` section, under the hero) and on the Xero getting-started guide.
+  Its cover image is a frame from the video: `images/donorchase-video-poster.jpg`.
+- The "Available on the Xero App Store" artwork (`images/donorchase-xero-app-store.jpg`) is the homepage
+  hero image and the Xero panel on the Integrations page, both linking to the listing. It's also the image
+  shown when a page is shared on LinkedIn/WhatsApp (`SHARE_IMAGE` in `build.py`).
+- To change the listing address, edit `XERO_APP_STORE_URL` in `build.py`.
+
 ## Publish on GitHub Pages
 
 1. **Create a repository** on GitHub (e.g. `donorchase-site`) and upload everything in this folder,
