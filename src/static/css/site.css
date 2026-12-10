@@ -940,3 +940,13 @@ margin: 0;
 .hero-also { margin-top: 14px; text-align: center; font-size: .98rem; color: var(--c-on-dark); }
 .hero-also a { color: #fff; font-weight: 600; }
 @media (max-width: 860px) { .hero-media { justify-self: center; max-width: 360px; } }
+
+/* Text tile for integrations without a logo file (e.g. Sage) */
+.brand-tile {
+width: 150px; height: 150px; margin: 0 auto;
+display: flex; flex-direction: column; align-items: center; justify-content: center;
+background: #fff; border: 1px solid var(--c-border); border-radius: 20px;
+box-shadow: 0 4px 16px rgba(0,0,0,.07);
+}
+.brand-tile span { font-size: 2.1rem; font-weight: 700; color: var(--c-dark); line-height: 1; }
+.brand-tile small { margin-top: 6px; font-size: .85rem; color: var(--c-text-soft); letter-spacing: .04em; }

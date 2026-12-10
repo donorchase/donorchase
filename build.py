@@ -209,7 +209,22 @@ def footer_html():
 </footer>"""
 
 
+def _asset_version():
+    """Short hash of the CSS and JS, added to their links so browsers fetch the new files after a change."""
+    import hashlib
+    h = hashlib.sha1()
+    for f in ("css/site.css", "js/site.js"):
+        h.update((SRC_STATIC / f).read_bytes())
+    return h.hexdigest()[:10]
+
+
+ASSET_VERSION = None
+
+
 def page_shell(meta, body, url_path):
+    global ASSET_VERSION
+    if ASSET_VERSION is None:
+        ASSET_VERSION = _asset_version()
     title = html.escape(meta.get("title", "DonorChase"), quote=False)
     desc = html.escape(meta.get("description", ""), quote=True)
     canonical = SITE_URL.rstrip("/") + url_path
@@ -231,7 +246,7 @@ def page_shell(meta, body, url_path):
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;display=swap" />
-<link rel="stylesheet" href="/css/site.css" />
+<link rel="stylesheet" href="/css/site.css?v={ASSET_VERSION}" />
 </head>
 <body>
 {header_html(meta.get("nav", ""))}
@@ -242,7 +257,7 @@ def page_shell(meta, body, url_path):
 
 {footer_html()}
 
-<script src="/js/site.js"></script>
+<script src="/js/site.js?v={ASSET_VERSION}"></script>
 </body>
 </html>
 """
