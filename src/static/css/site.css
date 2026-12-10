@@ -950,3 +950,8 @@ box-shadow: 0 4px 16px rgba(0,0,0,.07);
 }
 .brand-tile span { font-size: 2.1rem; font-weight: 700; color: var(--c-dark); line-height: 1; }
 .brand-tile small { margin-top: 6px; font-size: .85rem; color: var(--c-text-soft); letter-spacing: .04em; }
+
+/* Short intro under the hero */
+.intro-block { padding: 48px 0; }
+.intro-block h2 { max-width: 760px; margin-left: auto; margin-right: auto; }
+.intro-block .lede { margin-bottom: 4px; }
